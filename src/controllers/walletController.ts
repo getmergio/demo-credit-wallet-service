@@ -74,7 +74,7 @@ class WalletController {
             .status(200)
             .json(
               this.buildResponse(
-                `Your deposit of N${walletData.amount} was successful! Your new balance is N${updatedWallet.balance}.`,
+                `Your deposit of GH₵${walletData.amount} was successful! Your new balance is GH₵${updatedWallet.balance}.`,
                 walletId,
                 updatedWallet.balance,
                 walletData,
@@ -148,7 +148,7 @@ class WalletController {
             : new Date();
 
           res.status(200).json({
-            message: `Your transfer of N${walletData.amount} was successful! Your new balance is N${updatedWallet.balance}.`,
+            message: `Your transfer of GH₵${walletData.amount} was successful! Your new balance is GH₵${updatedWallet.balance}.`,
             data: {
               recipient_wallet_id: recipientWalletInfo.wallet_id,
               sender_wallet_id: senderWalletInfo.wallet_id,
@@ -240,7 +240,7 @@ class WalletController {
             .status(200)
             .json(
               this.buildResponse(
-                `Your withdrawal of N${walletData.amount} was successful! Your new balance is N${updatedWallet.balance}.`,
+                `Your withdrawal of GH₵${walletData.amount} was successful! Your new balance is GH₵${updatedWallet.balance}.`,
                 walletId,
                 updatedWallet.balance,
                 walletData,
