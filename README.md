@@ -31,14 +31,14 @@ This project is a backend service for a mobile lending application that provides
 - Node.js (LTS): A JavaScript runtime built on Chrome's V8 JavaScript engine.
 - TypeScript: A typed superset of JavaScript that compiles to plain JavaScript.
 - Knex.js: A SQL query builder for Node.js, facilitating database operations.
-- MySQL: A relational database management system.
+- SQLite (via better-sqlite3): a database stored in a single file. (The original project used MySQL; see MERGIO.md.)
 
 ## Getting Started
 
 ### Prerequisites
 
 - Node.js: Ensure you have the LTS version installed.
-- MySQL: Have a MySQL database set up and running.
+- No database server needed: SQLite creates `dev.sqlite3` for you.
 
 ### Installation
 
@@ -57,20 +57,11 @@ This project is a backend service for a mobile lending application that provides
 
    ```
 
-3. Set up environment variables in a .env file:
+3. Set up environment variables: copy `.env.example` to `.env` and fill in `JWT_SECRET_KEY`.
+   Then create the database tables:
 
-   ```makefile
-   PORT=3000
-   DB_HOST=localhost
-   DB_USER=<db_username>
-   DB_PASS=<db_password>
-   DB_PORT=<db_port>
-   NODE_ENV=development
-   DB_NAME=<db_database_username>
-   JWT_SECRET_KEY=<your_jwt_secret>
-   LENDSQR_API_URL=https://adjutor.lendsqr.com/v2
-   LENDSQR_SECRET_KEY=<your_lendsqr_secret_key>
-
+   ```bash
+   npm run knex:migrate
    ```
 
 4. Run the application:
@@ -80,7 +71,7 @@ This project is a backend service for a mobile lending application that provides
 
 ### Running the Application
 
-To start the application, ensure your database is running, and execute the following command in your project directory:
+To start the application, execute the following command in your project directory:
 
 ```bash
 npm run dev
