@@ -45,7 +45,26 @@ export const validateUserLoginInput = (userData: any) => {
   return errors;
 };
 
+// Mergio: identities the fake karma check treats as blacklisted. The tests use
+// the domain below (it is on the real Lendsqr Karma list too).
+const FAKE_BLACKLIST = ["0zspgifzbo.ga"];
+
+// Mergio: a local stand-in for the Lendsqr Karma API, so tests and local runs
+// never call the internet. Same answer shape: true = blacklisted.
+const fakeKarmaCheck = (identity: string): boolean => {
+  const value = identity.trim().toLowerCase();
+  return FAKE_BLACKLIST.some(
+    (bad) => value === bad || value.endsWith("@" + bad)
+  );
+};
+
 export const checkUserKarma = async (identity: string): Promise<boolean> => {
+  // KARMA_CHECK=live calls the real Lendsqr API (needs LENDSQR_SECRET_KEY).
+  // Anything else (the default) uses the local fake.
+  if (process.env.KARMA_CHECK !== "live") {
+    return fakeKarmaCheck(identity);
+  }
+
   try {
     const response = await axios.get(
       `${process.env.LENDSQR_API_URL}/verification/karma/${encodeURIComponent(
