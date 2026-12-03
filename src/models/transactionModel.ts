@@ -20,6 +20,9 @@ interface transactionData {
   updated_at?: Date;
 }
 
+const toSqliteDate = (date: Date): string =>
+  date.toISOString().replace("T", " ").slice(0, 19);
+
 class UserTransaction {
   wallet_id: number;
   transaction_id: string;
@@ -103,12 +106,17 @@ class UserTransaction {
     try {
       const query = db<transactionData>("transactions").where(options?.where);
 
-      if (options?.startDate && options?.endDate) {
-        query.whereBetween("created_at", [options.startDate, options.endDate]);
-      } else if (options?.startDate) {
-        query.where("created_at", ">=", options.startDate);
-      } else if (options?.endDate) {
-        query.where("created_at", "<=", options.endDate);
+      // Mergio: SQLite stores created_at as text ("2024-11-02 09:07:07", UTC),
+      // so compare it with text in the same format, not a Date object.
+      const startDate = options?.startDate && toSqliteDate(options.startDate);
+      const endDate = options?.endDate && toSqliteDate(options.endDate);
+
+      if (startDate && endDate) {
+        query.whereBetween("created_at", [startDate, endDate]);
+      } else if (startDate) {
+        query.where("created_at", ">=", startDate);
+      } else if (endDate) {
+        query.where("created_at", "<=", endDate);
       }
 
       if (options?.order) {

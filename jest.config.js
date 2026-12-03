@@ -11,4 +11,5 @@ module.exports = {
   coverageDirectory: "<rootDir>/coverage",
   collectCoverageFrom: ["src/**/*.{ts,js}", "!src/**/*.d.ts"],
   testPathIgnorePatterns: ["<rootDir>/dist/"],
+  globalSetup: "<rootDir>/jest.globalSetup.js",
 };
