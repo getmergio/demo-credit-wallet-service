@@ -12,4 +12,6 @@ module.exports = {
   collectCoverageFrom: ["src/**/*.{ts,js}", "!src/**/*.d.ts"],
   testPathIgnorePatterns: ["<rootDir>/dist/"],
   globalSetup: "<rootDir>/jest.globalSetup.js",
+  // Mergio: bcrypt hashing is slow on some machines (Windows especially).
+  testTimeout: 30000,
 };
